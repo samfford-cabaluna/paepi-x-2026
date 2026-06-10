@@ -1,0 +1,1908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAEPI - Philippine Association of Extension Program Implementors Inc. Region 10</title>
+    <link rel="icon" type="image/png" href="paepi.png">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/300.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/400.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/500.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/600.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/700.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/800.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fontsource-inter@5.1.0/900.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --dark-green: #003322;
+            --mid-green: #006644;
+            --light-green: #00aa66;
+            --accent-green: #00cc77;
+            --bg-white: #ffffff;
+            --bg-subtle: #f8fcf9;
+            --border-green: #e0ebe6;
+            --text-black: #111111;
+            --text-dark: #003322;
+            --text-mid: #2a4a3a;
+            --text-light: #4a7a5a;
+            --white: #ffffff;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-black);
+            overflow-x: hidden;
+            background-color: var(--bg-white);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: -1;
+        }
+
+        .okir-side-decor-left {
+            position: fixed; left: 0; top: 50%; transform: translateY(-50%);
+            width: 80px; height: 60vh; object-fit: contain;
+            opacity: 0.06; z-index: 0; pointer-events: none;
+        }
+        .okir-side-decor-right {
+            position: fixed; right: 0; top: 50%; transform: translateY(-50%) scaleX(-1);
+            width: 80px; height: 60vh; object-fit: contain;
+            opacity: 0.06; z-index: 0; pointer-events: none;
+        }
+
+        .okir-section-divider {
+            display: flex; align-items: center; justify-content: center;
+            gap: 1rem; margin: 2rem auto; max-width: 500px;
+        }
+        .okir-section-divider img { height: 25px; opacity: 0.2; }
+        .okir-section-divider::before, .okir-section-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--light-green), transparent);
+        }
+
+        .okir-corner-tl {
+            position: absolute; top: 8px; left: 8px; width: 60px;
+            opacity: 0.1; pointer-events: none;
+        }
+
+        .okir-pattern-overlay {
+            position: absolute; inset: 0;
+            background-image: url('okir.png'); background-size: 350px;
+            background-repeat: repeat; opacity: 0.02; pointer-events: none;
+        }
+
+        .okir-hero-corner {
+            position: absolute; width: 180px; opacity: 0.08; z-index: 1; pointer-events: none;
+        }
+        .okir-hero-corner.top-left { top: 85px; left: 15px; }
+        .okir-hero-corner.top-right { top: 85px; right: 15px; transform: scaleX(-1); }
+        .okir-hero-corner.bottom-left { bottom: 15px; left: 15px; transform: scaleY(-1); }
+        .okir-hero-corner.bottom-right { bottom: 15px; right: 15px; transform: scale(-1); }
+
+        .top-nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            box-shadow: 0 4px 20px rgba(0, 51, 34, 0.2); transition: all 0.3s ease;
+        }
+        .top-nav.scrolled {
+            background: linear-gradient(135deg, var(--dark-green), rgba(0, 51, 34, 0.95));
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1400px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; height: 75px;
+        }
+
+        .nav-brand {
+            display: flex; align-items: center; gap: 12px;
+            text-decoration: none; color: var(--white);
+        }
+        .nav-brand img { height: 50px; width: 50px; object-fit: contain; }
+        .nav-brand-text h1 {
+            font-size: 1.3rem; font-weight: 800;
+            letter-spacing: 2px; line-height: 1.2;
+        }
+        .nav-brand-text span {
+            font-size: 0.6rem; font-weight: 400; opacity: 0.8;
+            letter-spacing: 0.5px; display: block;
+        }
+
+        .nav-links { display: flex; align-items: center; gap: 0; list-style: none; }
+        .nav-links li { position: relative; }
+        .nav-links li > a {
+            color: var(--white); text-decoration: none; font-size: 0.85rem;
+            font-weight: 500; padding: 0.6rem 1.1rem; border-radius: 8px;
+            transition: all 0.3s ease; position: relative; letter-spacing: 0.3px; cursor: pointer;
+        }
+        .nav-links li > a:hover, .nav-links li > a.active {
+            background: rgba(0, 170, 102, 0.2); color: var(--accent-green);
+        }
+        .nav-cta {
+            background: var(--light-green) !important; color: var(--white) !important;
+            font-weight: 600 !important; border-radius: 25px !important;
+            padding: 0.5rem 1.5rem !important;
+        }
+        .nav-cta:hover {
+            background: var(--accent-green) !important;
+            transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 170, 102, 0.4);
+        }
+
+        .dropdown-toggle { display: flex; align-items: center; gap: 5px; }
+        .dropdown-toggle i.fa-chevron-down { font-size: 0.7rem; transition: transform 0.3s ease; }
+
+        .dropdown-menu {
+            position: absolute; top: 100%; left: 0;
+            background: linear-gradient(180deg, var(--dark-green), #001a10);
+            border-radius: 12px; padding: 0.5rem 0; min-width: 220px;
+            box-shadow: 0 10px 30px rgba(0, 51, 34, 0.25);
+            opacity: 0; visibility: hidden; transform: translateY(-10px);
+            transition: all 0.3s ease; z-index: 100; list-style: none;
+        }
+        .nav-links li:hover > .dropdown-menu {
+            opacity: 1; visibility: visible; transform: translateY(5px);
+        }
+        .nav-links li:hover > .dropdown-toggle i.fa-chevron-down { transform: rotate(180deg); }
+        .dropdown-menu li a {
+            display: flex; align-items: center; gap: 10px;
+            padding: 0.6rem 1.2rem; border-radius: 0; font-size: 0.82rem;
+            color: var(--white); text-decoration: none;
+        }
+        .dropdown-menu li a:hover {
+            background: rgba(0, 170, 102, 0.15); border-radius: 8px;
+            margin: 0 0.5rem; width: calc(100% - 1rem);
+        }
+        .dropdown-menu li a i { width: 16px; text-align: center; font-size: 0.8rem; color: var(--light-green); }
+
+        .hamburger {
+            display: none; flex-direction: column; cursor: pointer; gap: 5px; padding: 5px;
+        }
+        .hamburger span {
+            width: 25px; height: 2.5px; background: var(--white);
+            border-radius: 2px; transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .hamburger.active span:nth-child(2) { opacity: 0; }
+        .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden; padding-top: 75px;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f7f4 50%, #e0efe8 100%);
+        }
+        .hero-bg-image {
+            position: absolute; inset: 0;
+            background-image: url('oath.png'); background-size: cover;
+            background-position: center; background-repeat: no-repeat;
+            opacity: 0.15; z-index: 0;
+        }
+        .hero-particles { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: rgba(0, 170, 102, 0.4); border-radius: 50%;
+            animation: particleFloat linear infinite;
+        }
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+        }
+
+        .hero-content {
+            text-align: center; z-index: 10; padding: 2rem;
+            max-width: 1000px; position: relative;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(0, 170, 102, 0.12);
+            border: 1px solid rgba(0, 170, 102, 0.25);
+            color: var(--mid-green); padding: 0.4rem 1.5rem;
+            border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 1.5rem; animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero h2 {
+            font-size: 3rem; font-weight: 900; color: var(--text-black);
+            line-height: 1.2; margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .hero h2 .highlight {
+            background: linear-gradient(135deg, var(--mid-green), var(--light-green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem; color: var(--text-mid); line-height: 1.8;
+            max-width: 750px; margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+        .hero-buttons {
+            display: flex; gap: 1rem; justify-content: center;
+            flex-wrap: wrap; animation: fadeInUp 0.8s ease 0.8s both;
+        }
+        .btn-primary {
+            background: var(--dark-green); color: var(--white);
+            padding: 0.9rem 2.5rem; border-radius: 50px; font-size: 0.95rem;
+            font-weight: 700; text-decoration: none; transition: all 0.3s ease;
+            border: none; cursor: pointer; display: inline-flex;
+            align-items: center; gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--mid-green); transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 51, 34, 0.25);
+        }
+        .btn-secondary {
+            background: transparent; color: var(--text-black);
+            padding: 0.9rem 2.5rem; border-radius: 50px; font-size: 0.95rem;
+            font-weight: 600; text-decoration: none;
+            border: 2px solid rgba(0, 102, 68, 0.25);
+            transition: all 0.3s ease; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .btn-secondary:hover {
+            border-color: var(--light-green); color: var(--light-green);
+            background: rgba(0, 170, 102, 0.05); transform: translateY(-3px);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute; bottom: 2rem; left: 50%;
+            transform: translateX(-50%); z-index: 10;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        .scroll-indicator a { color: var(--light-green); font-size: 1.5rem; }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        .section { padding: 6rem 2rem; position: relative; }
+        .section-container { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag {
+            display: inline-block;
+            background: rgba(0, 170, 102, 0.1);
+            border: 1px solid rgba(0, 170, 102, 0.2);
+            color: var(--mid-green); padding: 0.3rem 1.2rem;
+            border-radius: 50px; font-size: 0.75rem; font-weight: 700;
+            letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .section-header h2 {
+            font-size: 2.5rem; font-weight: 800; color: var(--text-black); margin-bottom: 1rem;
+        }
+        .section-header h2 .green { color: var(--light-green); }
+        .section-header p {
+            font-size: 1.05rem; color: var(--text-mid);
+            max-width: 600px; margin: 0 auto; line-height: 1.7;
+        }
+
+        .about-section { background: var(--bg-white); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-image-box {
+            width: 100%; height: 400px;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            border-radius: 20px; display: flex; align-items: center;
+            justify-content: center; flex-direction: column;
+            gap: 1rem; position: relative; overflow: hidden;
+        }
+        .about-content h3 { font-size: 1.8rem; font-weight: 700; color: var(--text-black); margin-bottom: 1rem; }
+        .about-content p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1.5rem; }
+
+        .vm-section {
+            background: linear-gradient(160deg, var(--dark-green), var(--mid-green), var(--light-green));
+            color: var(--white); position: relative; overflow: hidden;
+        }
+        .vm-section::before {
+            content: ''; position: absolute; inset: 0;
+            background-image: url('okir.png'); background-size: 400px;
+            background-repeat: repeat; opacity: 0.03; z-index: 0; pointer-events: none;
+        }
+        .vm-section .section-tag {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.2); color: var(--white);
+        }
+        .vm-section .section-header h2 { color: var(--white); }
+        .vm-section .section-header p { color: rgba(255, 255, 255, 0.85); }
+        .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .vm-card {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px; padding: 2.5rem; backdrop-filter: blur(10px);
+            transition: all 0.3s ease; position: relative; overflow: hidden; z-index: 1;
+        }
+        .vm-card:hover { background: rgba(255, 255, 255, 0.12); transform: translateY(-5px); }
+        .vm-card-icon {
+            width: 60px; height: 60px; background: rgba(0, 170, 102, 0.25);
+            border-radius: 15px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.5rem; margin-bottom: 1.5rem;
+        }
+        .vm-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; color: var(--white); }
+        .vm-card p { color: rgba(255, 255, 255, 0.9); line-height: 1.8; font-size: 0.95rem; }
+        .vm-card ul { list-style: none; padding: 0; }
+        .vm-card ul li {
+            color: rgba(255, 255, 255, 0.9); line-height: 1.7; font-size: 0.9rem;
+            margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 8px;
+        }
+        .vm-card ul li strong { color: var(--accent-green); min-width: 80px; display: inline-block; }
+
+        .officers-section { background: var(--bg-white); }
+        .officers-grid { display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+        .officer-card {
+            text-align: center; background: var(--bg-white);
+            border-radius: 20px; padding: 2rem 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 51, 34, 0.06);
+            border: 1px solid rgba(0, 102, 68, 0.12);
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+            width: 100%; max-width: 500px;
+        }
+        .officer-card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--dark-green), var(--light-green));
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .officer-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0, 51, 34, 0.1); }
+        .officer-card:hover::before { opacity: 1; }
+        .officer-avatar {
+            width: 100px; height: 100px; border-radius: 50%;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(135deg, var(--dark-green), var(--light-green));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem; color: var(--white); font-weight: 700;
+            position: relative; overflow: hidden;
+        }
+        .officer-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .officer-card h4 { font-size: 1.05rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.3rem; line-height: 1.3; }
+        .officer-card .position { font-size: 0.8rem; color: var(--mid-green); font-weight: 600; margin-bottom: 0.5rem; }
+        .officer-card .affiliation { font-size: 0.75rem; color: var(--text-mid); line-height: 1.5; }
+        .officer-socials { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+        .officer-socials a {
+            width: 32px; height: 32px; border-radius: 8px;
+            background: rgba(0, 170, 102, 0.1); color: var(--mid-green);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; transition: all 0.3s ease; text-decoration: none;
+        }
+        .officer-socials a:hover {
+            background: var(--light-green); color: var(--white); transform: translateY(-2px);
+        }
+        .officer-card.ex-officio { max-width: 500px; }
+
+        .content-page { background: var(--bg-white); }
+        .content-block {
+            max-width: 800px; margin: 0 auto; position: relative; z-index: 1;
+            background: var(--bg-white); backdrop-filter: blur(5px);
+            border-radius: 20px; padding: 2.5rem;
+            border: 1px solid rgba(0, 102, 68, 0.1);
+        }
+        .content-block h3 { font-size: 1.5rem; font-weight: 700; color: var(--text-black); margin-bottom: 1rem; margin-top: 2rem; }
+        .content-block h3:first-child { margin-top: 0; }
+        .content-block p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; }
+        .content-block ul { list-style: none; padding: 0; }
+        .content-block ul li { padding: 0.5rem 0; color: var(--text-mid); line-height: 1.6; display: flex; align-items: flex-start; gap: 10px; }
+        .content-block ul li i { color: var(--light-green); margin-top: 4px; }
+        .content-block ul li strong { color: var(--text-black); }
+
+        .events-section { background: var(--bg-white); }
+        .events-container { max-width: 800px; margin: 0 auto; }
+        .event-card {
+            background: var(--bg-white); backdrop-filter: blur(5px);
+            border-radius: 20px; padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 51, 34, 0.06);
+            border: 2px solid rgba(0, 102, 68, 0.12); text-align: center;
+            transition: all 0.3s ease; position: relative; overflow: hidden; margin-bottom: 2rem;
+        }
+        .event-card:hover { transform: translateY(-5px); box-shadow: 0 15px 50px rgba(0, 51, 34, 0.1); border-color: var(--light-green); }
+        .event-card:last-child { margin-bottom: 0; }
+        .event-card-date {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            color: var(--white); padding: 0.5rem 1.5rem;
+            border-radius: 50px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;
+        }
+        .event-card h4 { font-size: 1.5rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.5rem; }
+        .event-card .event-venue { font-size: 0.9rem; color: var(--mid-green); font-weight: 600; margin-bottom: 0.8rem; }
+        .event-card p { font-size: 0.95rem; color: var(--text-mid); line-height: 1.7; }
+
+        .event-card-images { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+        .event-card-images a, .event-card-single-image a {
+            display: block; position: relative; border-radius: 12px;
+            overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .event-card-images a:hover, .event-card-single-image a:hover {
+            transform: scale(1.02); box-shadow: 0 8px 25px rgba(0, 51, 34, 0.15);
+        }
+        .event-card-images a::after, .event-card-single-image a::after {
+            content: ''; position: absolute; inset: 0;
+            background: rgba(0, 51, 34, 0.3); opacity: 0; transition: opacity 0.3s ease;
+        }
+        .event-card-images a:hover::after, .event-card-single-image a:hover::after { opacity: 1; }
+        .event-card-images a .view-overlay, .event-card-single-image a .view-overlay {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: 1.2rem; font-weight: 700;
+            opacity: 0; transition: opacity 0.3s ease; z-index: 2; pointer-events: none;
+        }
+        .event-card-images a:hover .view-overlay, .event-card-single-image a:hover .view-overlay { opacity: 1; }
+        .event-card-images img { width: 100%; height: 350px; object-fit: cover; border-radius: 12px; display: block; }
+        .event-card-single-image { margin-top: 1.5rem; }
+        .event-card-single-image img { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; display: block; }
+
+        .past-events-header {
+            text-align: center; margin: 3rem 0 1.5rem;
+            padding-top: 2rem; border-top: 2px solid rgba(0, 102, 68, 0.1);
+        }
+        .past-events-header h3 { font-size: 1.5rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.3rem; }
+        .past-events-header p { font-size: 0.9rem; color: var(--text-mid); }
+
+        .involved-section { background: var(--bg-white); }
+        .involved-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .involved-card {
+            text-align: center; background: var(--bg-white); backdrop-filter: blur(5px);
+            border-radius: 20px; padding: 2.5rem 2rem;
+            box-shadow: 0 5px 20px rgba(0, 51, 34, 0.05);
+            border: 1px solid rgba(0, 102, 68, 0.1); transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .involved-card:hover { transform: translateY(-8px); box-shadow: 0 15px 40px rgba(0, 51, 34, 0.08); border-color: var(--light-green); }
+        .involved-icon {
+            width: 70px; height: 70px;
+            background: linear-gradient(135deg, var(--dark-green), var(--light-green));
+            border-radius: 20px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.8rem; color: var(--white); margin: 0 auto 1.5rem;
+        }
+        .involved-card h4 { font-size: 1.15rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.5rem; }
+        .involved-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; }
+
+        .contact-section { background: var(--bg-white); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+        .contact-info { padding: 2rem 0; }
+        .contact-info h3 { font-size: 1.8rem; font-weight: 700; color: var(--text-black); margin-bottom: 1rem; }
+        .contact-info > p { color: var(--text-mid); line-height: 1.7; margin-bottom: 2rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+        .contact-item-icon {
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            border-radius: 12px; display: flex; align-items: center;
+            justify-content: center; color: var(--white); font-size: 1rem; flex-shrink: 0;
+        }
+        .contact-item-text h5 { font-size: 0.9rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.2rem; }
+        .contact-item-text p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+        .contact-form {
+            background: var(--bg-white); backdrop-filter: blur(5px);
+            border-radius: 20px; padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(0, 51, 34, 0.06);
+            border: 1px solid rgba(0, 102, 68, 0.12); position: relative; overflow: hidden;
+        }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--text-black); margin-bottom: 0.4rem; }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%; padding: 0.8rem 1rem; border: 2px solid var(--border-green);
+            border-radius: 12px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease; background: var(--bg-subtle); color: var(--text-black);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none; border-color: var(--light-green); box-shadow: 0 0 0 4px rgba(0, 170, 102, 0.1);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-submit {
+            width: 100%; padding: 0.9rem;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            color: var(--white); border: none; border-radius: 12px;
+            font-size: 0.95rem; font-weight: 700; cursor: pointer;
+            transition: all 0.3s ease; font-family: 'Inter', sans-serif;
+        }
+        .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0, 51, 34, 0.25); }
+
+        .footer {
+            background: linear-gradient(180deg, var(--dark-green), #001a10);
+            color: var(--white); padding: 4rem 2rem 2rem; position: relative; overflow: hidden;
+        }
+        .footer-grid {
+            max-width: 1200px; margin: 0 auto;
+            display: grid; grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem; margin-bottom: 3rem; position: relative; z-index: 1;
+        }
+        .footer-brand h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--light-green); }
+        .footer-brand p { font-size: 0.85rem; opacity: 0.75; line-height: 1.7; margin-bottom: 1.5rem; }
+        .footer-socials { display: flex; gap: 0.8rem; }
+        .footer-socials a {
+            width: 40px; height: 40px; border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06); color: var(--white);
+            display: flex; align-items: center; justify-content: center;
+            text-decoration: none; transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .footer-socials a:hover { background: var(--light-green); color: var(--dark-green); transform: translateY(-3px); border-color: var(--light-green); }
+        .footer-col h4 { font-size: 1rem; font-weight: 700; margin-bottom: 1.2rem; color: var(--light-green); }
+        .footer-col ul { list-style: none; }
+        .footer-col ul li { margin-bottom: 0.6rem; }
+        .footer-col ul li a {
+            color: rgba(255, 255, 255, 0.75); text-decoration: none;
+            font-size: 0.85rem; transition: all 0.3s ease; cursor: pointer;
+        }
+        .footer-col ul li a:hover { color: var(--light-green); padding-left: 5px; }
+        .footer-bottom {
+            max-width: 1200px; margin: 0 auto; padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 1rem; position: relative; z-index: 1;
+        }
+        .footer-bottom p { font-size: 0.8rem; opacity: 0.6; }
+        .footer-bottom-links { display: flex; gap: 1.5rem; }
+        .footer-bottom-links a { color: rgba(255, 255, 255, 0.6); text-decoration: none; font-size: 0.8rem; transition: color 0.3s ease; }
+        .footer-bottom-links a:hover { color: var(--light-green); }
+
+        .back-to-top {
+            position: fixed; bottom: 2rem; right: 2rem;
+            width: 45px; height: 45px;
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            color: var(--white); border: none; border-radius: 12px;
+            font-size: 1rem; cursor: pointer; z-index: 900;
+            opacity: 0; visibility: hidden; transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 51, 34, 0.25);
+        }
+        .back-to-top.visible { opacity: 1; visibility: visible; }
+        .back-to-top:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 51, 34, 0.35); }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .notification {
+            position: fixed; top: 90px; right: 2rem;
+            background: var(--bg-white); backdrop-filter: blur(10px);
+            border-radius: 12px; padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 51, 34, 0.12); z-index: 2000;
+            display: flex; align-items: center; gap: 10px;
+            transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid var(--light-green);
+        }
+        .notification.show { transform: translateX(0); }
+        .notification i { color: var(--light-green); font-size: 1.2rem; }
+        .notification span { font-size: 0.85rem; font-weight: 600; color: var(--text-black); }
+
+        .page-header {
+            padding-top: 120px;
+            padding-bottom: 3rem;
+            background: linear-gradient(160deg, #ffffff 0%, #f0f7f4 50%, #e0efe8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .page-header .okir-pattern-overlay { opacity: 0.03; }
+        .page-header-container {
+            max-width: 1200px; margin: 0 auto;
+            position: relative; z-index: 1; padding: 0 2rem;
+            text-align: center;
+        }
+        .page-header h1 {
+            font-size: 2.5rem; font-weight: 900; color: var(--text-black); margin-bottom: 1rem;
+        }
+        .page-header p {
+            font-size: 1.1rem; color: var(--text-mid); max-width: 700px; margin: 0 auto; line-height: 1.7;
+        }
+
+        .slider-container {
+            position: relative; width: 100%;
+            max-width: 900px; margin: 2rem auto;
+            border-radius: 20px; overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 51, 34, 0.15);
+        }
+        .slider-track {
+            display: flex; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide {
+            min-width: 100%; position: relative;
+        }
+        .slide img {
+            width: 100%; height: 500px; object-fit: cover; display: block;
+        }
+        .slider-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 50px; height: 50px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9); border: none;
+            cursor: pointer; z-index: 5;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; color: var(--dark-green);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 51, 34, 0.2);
+        }
+        .slider-btn:hover { background: var(--white); transform: translateY(-50%) scale(1.1); }
+        .slider-btn.prev { left: 20px; }
+        .slider-btn.next { right: 20px; }
+        .slider-dots {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            display: flex; gap: 8px; z-index: 5;
+        }
+        .slider-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5); cursor: pointer;
+            transition: all 0.3s ease; border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        .slider-dot.active { background: var(--white); width: 30px; border-radius: 10px; }
+
+        .magazine-section { padding: 4rem 2rem; }
+        .magazine-container { max-width: 1200px; margin: 0 auto; }
+        .magazine-highlight {
+            background: var(--bg-white); border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 51, 34, 0.08);
+            border: 1px solid rgba(0, 102, 68, 0.1);
+            overflow: hidden; margin-bottom: 3rem;
+        }
+        .magazine-highlight-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+        }
+        .magazine-highlight-image {
+            position: relative; height: 450px; overflow: hidden;
+        }
+        .magazine-highlight-image img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .magazine-highlight-image:hover img { transform: scale(1.05); }
+        .magazine-highlight-content {
+            padding: 3rem; display: flex; flex-direction: column; justify-content: center;
+        }
+        .magazine-highlight-content .tag {
+            display: inline-block; background: rgba(0, 170, 102, 0.1);
+            color: var(--mid-green); padding: 0.3rem 1rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 1rem; width: fit-content;
+        }
+        .magazine-highlight-content h3 {
+            font-size: 2rem; font-weight: 800; color: var(--text-black);
+            margin-bottom: 1rem; line-height: 1.3;
+        }
+        .magazine-highlight-content p {
+            color: var(--text-mid); line-height: 1.7; margin-bottom: 1.5rem;
+        }
+        .read-more {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--mid-green); font-weight: 600;
+            text-decoration: none; transition: gap 0.3s ease;
+        }
+        .read-more:hover { gap: 12px; color: var(--light-green); }
+
+        .news-list { margin-top: 3rem; }
+        .news-list-header {
+            font-size: 1.8rem; font-weight: 800; color: var(--text-black);
+            margin-bottom: 2rem; padding-bottom: 1rem;
+            border-bottom: 3px solid var(--light-green);
+        }
+        .news-item {
+            display: grid; grid-template-columns: 180px 1fr auto;
+            gap: 1.5rem; padding: 1.5rem;
+            background: var(--bg-white); border-radius: 12px;
+            border: 1px solid var(--border-green);
+            margin-bottom: 1rem; transition: all 0.3s ease;
+            text-decoration: none; color: inherit; cursor: pointer;
+            align-items: center;
+        }
+        .news-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0, 51, 34, 0.1);
+            border-color: var(--light-green);
+        }
+        .news-item-date {
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            color: var(--white); padding: 0.8rem; border-radius: 10px;
+            text-align: center; font-weight: 700;
+        }
+        .news-item-date .day { font-size: 1.5rem; display: block; line-height: 1; }
+        .news-item-date .month { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .news-item-content h4 {
+            font-size: 1.1rem; font-weight: 700; color: var(--text-black);
+            margin-bottom: 0.3rem;
+        }
+        .news-item-content p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.5; }
+        .news-item-arrow { color: var(--light-green); font-size: 1.2rem; }
+
+        .event-detail { padding: 3rem 2rem; max-width: 900px; margin: 0 auto; }
+        .event-detail-header {
+            margin-bottom: 3rem; text-align: center;
+        }
+        .event-detail-header .tag {
+            display: inline-block; background: rgba(0, 170, 102, 0.1);
+            color: var(--mid-green); padding: 0.3rem 1rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; margin-bottom: 1rem;
+        }
+        .event-detail-header h1 {
+            font-size: 2.5rem; font-weight: 900; color: var(--text-black);
+            margin-bottom: 1rem; line-height: 1.2;
+        }
+        .event-detail-header .meta {
+            display: flex; justify-content: center; gap: 2rem;
+            flex-wrap: wrap; color: var(--text-mid); font-size: 0.95rem;
+        }
+        .event-detail-header .meta span { display: flex; align-items: center; gap: 0.5rem; }
+        .event-detail-header .meta i { color: var(--light-green); }
+
+        .event-detail-slider {
+            margin-bottom: 3rem; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0, 51, 34, 0.15);
+        }
+
+        .event-narrative {
+            background: var(--bg-subtle); border-left: 4px solid var(--light-green);
+            padding: 2rem; border-radius: 0 12px 12px 0; margin-bottom: 2rem;
+        }
+        .event-narrative h3 {
+            font-size: 1.3rem; color: var(--text-dark); margin-bottom: 1rem;
+        }
+        .event-narrative p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1rem; }
+        .event-narrative p:last-child { margin-bottom: 0; }
+
+        .event-flow { margin: 3rem 0; }
+        .event-flow h3 {
+            font-size: 1.5rem; font-weight: 800; color: var(--text-black);
+            margin-bottom: 2rem; text-align: center;
+        }
+        .flow-timeline {
+            position: relative; padding-left: 30px;
+        }
+        .flow-timeline::before {
+            content: ''; position: absolute; left: 8px; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, var(--light-green), var(--mid-green));
+        }
+        .flow-item {
+            position: relative; margin-bottom: 2rem; padding-left: 1.5rem;
+        }
+        .flow-item::before {
+            content: ''; position: absolute; left: -26px; top: 6px;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--light-green); border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--light-green);
+        }
+        .flow-item .time {
+            display: inline-block; background: var(--mid-green);
+            color: var(--white); padding: 0.2rem 0.8rem; border-radius: 50px;
+            font-size: 0.75rem; font-weight: 700; margin-bottom: 0.5rem;
+        }
+        .flow-item h4 {
+            font-size: 1.1rem; font-weight: 700; color: var(--text-black); margin-bottom: 0.3rem;
+        }
+        .flow-item p { color: var(--text-mid); line-height: 1.6; font-size: 0.95rem; }
+        .flow-item p strong { color: var(--text-black); }
+
+        .stay-tuned-box {
+            background: linear-gradient(135deg, var(--dark-green), var(--mid-green));
+            color: var(--white); padding: 3rem 2rem; border-radius: 20px;
+            text-align: center; margin: 3rem auto; max-width: 700px;
+        }
+        .stay-tuned-box i {
+            font-size: 3rem; color: var(--light-green); margin-bottom: 1rem;
+        }
+        .stay-tuned-box h3 { font-size: 1.8rem; margin-bottom: 1rem; }
+        .stay-tuned-box p { opacity: 0.9; line-height: 1.7; }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            color: var(--mid-green); font-weight: 600; text-decoration: none;
+            margin-bottom: 2rem; transition: gap 0.3s ease;
+        }
+        .back-link:hover { gap: 12px; color: var(--light-green); }
+
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .involved-grid { grid-template-columns: repeat(2, 1fr); }
+            .magazine-highlight-grid { grid-template-columns: 1fr; }
+            .magazine-highlight-image { height: 300px; }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed; top: 75px; left: 0; right: 0;
+                background: linear-gradient(180deg, var(--dark-green), #001a10);
+                flex-direction: column; padding: 1.5rem; gap: 0;
+                transform: translateY(-120%); transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                box-shadow: 0 10px 30px rgba(0, 51, 34, 0.25);
+                max-height: 80vh; overflow-y: auto;
+            }
+            .nav-links.active { transform: translateY(0); }
+            .nav-links li { width: 100%; }
+            .nav-links li > a { display: block; padding: 0.8rem 1rem; }
+            .nav-cta { text-align: center; margin-top: 0.5rem; display: block; }
+            .dropdown-menu {
+                position: static; opacity: 1; visibility: visible;
+                transform: none; box-shadow: none;
+                background: rgba(0, 0, 0, 0.15); border-radius: 8px;
+                display: none;
+            }
+            .nav-links li.dropdown-open > .dropdown-menu { display: block; }
+            .nav-links li:hover > .dropdown-menu { opacity: 0; visibility: hidden; }
+            .nav-links li.dropdown-open > .dropdown-menu { opacity: 1; visibility: visible; }
+            .hero h2 { font-size: 2rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .vm-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; text-align: center; }
+            .section-header h2 { font-size: 1.8rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .involved-grid { grid-template-columns: 1fr; }
+            .okir-hero-corner { width: 80px; }
+            .okir-side-decor-left, .okir-side-decor-right { width: 50px; }
+            .page-header h1 { font-size: 1.8rem; }
+            .slide img { height: 300px; }
+            .slider-btn { width: 40px; height: 40px; }
+            .magazine-highlight-content { padding: 2rem 1.5rem; }
+            .magazine-highlight-content h3 { font-size: 1.5rem; }
+            .news-item { grid-template-columns: 1fr; gap: 1rem; }
+            .news-item-date { max-width: 100px; }
+            .event-detail-header h1 { font-size: 1.8rem; }
+            .event-detail { padding: 2rem 1rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 { font-size: 1.6rem; }
+            .event-detail-header h1 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="okir.png" alt="" class="okir-side-decor-left">
+    <img src="okir.png" alt="" class="okir-side-decor-right">
+
+    <nav class="top-nav" id="topNav">
+        <div class="nav-container">
+            <a href="#" class="nav-brand" onclick="showPage('home'); return false;">
+                <img src="paepi.png" alt="PAEPI Logo">
+                <div class="nav-brand-text">
+                    <h1>PAEPI-Region X</h1>
+                    <span>Philippine Association of Extension Program Implementors Inc. Region 10</span>
+                </div>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home" onclick="showPage('home'); return false;">Home</a></li>
+                <li>
+                    <a href="#" class="dropdown-toggle" onclick="toggleDropdown(event)">About Us <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu" id="aboutDropdown">
+                        <li><a href="#" data-page="vgmo" onclick="showPage('vgmo'); closeMobileMenu(); return false;"><i class="fas fa-eye"></i> VGMO</a></li>
+                        <li><a href="#" data-page="governance" onclick="showPage('governance'); closeMobileMenu(); return false;"><i class="fas fa-users"></i> Governance and Leadership</a></li>
+                        <li><a href="#" data-page="history" onclick="showPage('history'); closeMobileMenu(); return false;"><i class="fas fa-history"></i> Our History</a></li>
+                        <li><a href="#" data-page="ethics" onclick="showPage('ethics'); closeMobileMenu(); return false;"><i class="fas fa-balance-scale"></i> Our Ethics</a></li>
+                        <li><a href="#" data-page="reports" onclick="showPage('reports'); closeMobileMenu(); return false;"><i class="fas fa-file-alt"></i> Annual Reports</a></li>
+                        <li><a href="#" data-page="contact" onclick="showPage('contact'); closeMobileMenu(); return false;"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#" class="dropdown-toggle" data-page="meet" onclick="handleMeetClick(event)">Meet and Connect <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu" id="meetDropdown">
+                        <li><a href="#" data-page="past-events" onclick="showPage('past-events'); closeMobileMenu(); return false;"><i class="fas fa-history"></i> Past Events</a></li>
+                        <li><a href="#" data-page="upcoming-events" onclick="showPage('upcoming-events'); closeMobileMenu(); return false;"><i class="fas fa-calendar-alt"></i> Upcoming Events</a></li>
+                    </ul>
+                </li>
+                <li><a href="#" class="nav-cta" data-page="involved" onclick="showPage('involved'); return false;">Get Involved</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div class="page-section active" id="page-home">
+        <section class="hero" id="home">
+            <div class="hero-bg-image"></div>
+            <div class="hero-particles" id="heroParticles"></div>
+            <img src="okir.png" alt="" class="okir-hero-corner top-left">
+            <img src="okir.png" alt="" class="okir-hero-corner top-right">
+            <img src="okir.png" alt="" class="okir-hero-corner bottom-left">
+            <img src="okir.png" alt="" class="okir-hero-corner bottom-right">
+            <div class="hero-content">
+                <div class="hero-badge">Growing Together</div>
+                <h2>Empowering Communities, Driving Sustainable Development Goals through <span class="highlight">Excellence in Extension Programs</span></h2>
+                <p>The Philippine Association of Extension Program Implementors Inc. Region 10 is dedicated to strengthening and empowering communities and driving Sustainable Development Goals through Excellence in innovative extension services across the Philippines.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn-primary" onclick="showPage('vgmo'); return false;"><i class="fas fa-arrow-right"></i> Learn More</a>
+                    <a href="#" class="btn-secondary" onclick="handleMeetClick(event);"><i class="fas fa-calendar-alt"></i> Meet and Connect</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <a href="#" onclick="showPage('vgmo'); return false;"><i class="fas fa-chevron-down"></i></a>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">PAEPI-X, Inc.</div>
+                    <h2>About <span class="green">Us</span></h2>
+                    <p>PAEPI is a professional organization committed to advancing extension programs that uplift Filipino communities through sustainable development and education in Region X.</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-image-box reveal">
+                        <div class="okir-pattern-overlay"></div>
+                        <i class="fas fa-seedling" style="font-size:5rem;color:rgba(255,255,255,0.3);"></i>
+                        <p style="color:rgba(255,255,255,0.7);font-size:1.2rem;font-weight:600;">Growing Communities Together</p>
+                    </div>
+                    <div class="about-content reveal">
+                        <h3>We're advancing community extension to benefit humanity</h3>
+                        <p>Backed by a rich 20-year legacy, PAEPI-Region X serves as a vital catalyst for regional development, uniting more than 500 dedicated extension professionals and academic leaders. The PAEPI-Region X is a nonprofit membership and non-stock organization with a framework anchored on a profound commitment to elevating extension work into a highly responsive, impact-driven academic function.</p>
+                        <p>By bridging the gap between research and real-world application, PAEPI-Region X successfully fosters strategic partnerships that address evolving community needs. Moving forward, we are uniquely positioned to spearhead evidence-based programs that drive long-term, equitable socioeconomic transformation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section vm-section" id="mission">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Our Purpose</div>
+                    <h2>Vision, Governance, Mission & Objectives</h2>
+                    <p>Guided by our core values, we strive to create lasting positive change in Filipino communities.</p>
+                </div>
+                <div class="vm-grid">
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To unite and strengthen extension program implementors by building their capabilities, fostering collaboration among stakeholders, promoting innovative and responsive extension models, and advocating for policies and programs that uplift the quality of life of individuals, families, and communities across the Philippines.</p>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">✨</div>
+                        <h3>Our Vision</h3>
+                        <p>A leading and dynamic professional organization of extension practitioners committed to inclusive, sustainable, and transformative development, empowering communities and advancing Region X progress through excellent and innovative extension services.</p>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">💎</div>
+                        <h3>Core Values</h3>
+                        <p>Service, Integrity, Excellence, Collaboration, and Innovation guide everything we do. We believe in the power of collective action and the transformative potential of extension education in building resilient communities.</p>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">📋</div>
+                        <h3>Our Objectives</h3>
+                        <p>To strengthen the capacity of extension implementors, foster professional growth, promote best practices in extension work, and advocate for policies that support community-based development initiatives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section events-section" id="events">
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Calendar</div>
+                    <h2>Meet and <span class="green">Connect</span></h2>
+                    <p>Stay updated with our latest conferences, trainings, and networking events across the Philippines.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+
+                <div class="events-container">
+                    <div class="event-card reveal">
+                        <div class="okir-pattern-overlay"></div>
+                        <div class="event-card-date">June 12-13, 2026</div>
+                        <h4>Strategic Planning Meeting of PAEPI Officers</h4>
+                        <div class="event-venue"><i class="fas fa-map-marker-alt"></i> Dahilayan, Bukidnon</div>
+                        <p>Join us for the upcoming Strategic Planning Meeting where PAEPI-Region X officers will gather to discuss strategic directions, collaborative initiatives, and the roadmap for empowering communities through extension programs.</p>
+                    </div>
+
+                    <div class="past-events-header">
+                        <h3>Past Events</h3>
+                        <p>Looking back at our previous gatherings and milestones</p>
+                    </div>
+
+                    <div class="event-card reveal">
+                        <div class="okir-pattern-overlay"></div>
+                        <div class="event-card-date">May 29, 2026</div>
+                        <h4>Turn Over and Awarding Ceremonies 2026</h4>
+                        <p>The official turnover ceremony celebrating the new set of officers and honoring the achievements of our outgoing leadership.</p>
+                        <a href="#" onclick="showPage('turnover-2026'); return false;" class="btn-primary" style="margin-top:1rem;display:inline-flex;">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="event-card reveal">
+                        <div class="okir-pattern-overlay"></div>
+                        <div class="event-card-date">April 28-30, 2026</div>
+                        <h4>PAEPI-X, Inc. Regional Conference 2026</h4>
+                        <p>A three-day conference bringing together extension professionals, academic leaders, and stakeholders across Region X.</p>
+                        <a href="#" onclick="showPage('regional-2026'); return false;" class="btn-primary" style="margin-top:1rem;display:inline-flex;">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- VGMO PAGE -->
+    <div class="page-section" id="page-vgmo">
+        <section class="section vm-section" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Our Purpose</div>
+                    <h2>Vision, Governance, Mission & Objectives</h2>
+                    <p>Guided by our core values, we strive to create lasting positive change in Filipino communities.</p>
+                </div>
+                <div class="vm-grid">
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">✨</div>
+                        <h3>Our Vision</h3>
+                        <p>A leading and dynamic professional organization of extension practitioners committed to inclusive, sustainable, and transformative development, empowering communities and advancing Region X progress through excellent and innovative extension services.</p>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">🎯</div>
+                        <h3>Our Mission</h3>
+                        <p>To unite and strengthen extension program implementors by building their capabilities, fostering collaboration among stakeholders, promoting innovative and responsive extension models, and advocating for policies and programs that uplift the quality of life of individuals, families, and communities across the Philippines.</p>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">💎</div>
+                        <h3>Core Values</h3>
+                        <p>These values serve as the moral compass and guide the behavior of every member and leader of the chapter association.</p>
+                        <ul>
+                            <li><strong>Excellence</strong> – We uphold high standards of performance, professionalism, and quality.</li>
+                            <li><strong>Innovation</strong> – We embrace creativity, modern approaches, and evidence-based practices.</li>
+                            <li><strong>Integrity</strong> – We act with honesty, transparency, accountability, and ethical conduct.</li>
+                            <li><strong>Collaboration</strong> – We value partnerships, teamwork, and collective action.</li>
+                            <li><strong>Inclusivity</strong> – We ensure our programs are accessible, equitable, and responsive.</li>
+                            <li><strong>Service</strong> – We dedicate our expertise to public welfare and community development.</li>
+                        </ul>
+                    </div>
+                    <div class="vm-card reveal">
+                        <div class="vm-card-icon">📋</div>
+                        <h3>Governance</h3>
+                        <p>PAEPI Region X operates under a democratic governance structure with elected officers who serve the membership with transparency, accountability, and dedication to the organization's goals and objectives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- GOVERNANCE PAGE -->
+    <div class="page-section" id="page-governance">
+        <section class="section officers-section" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Leadership</div>
+                    <h2>Governance and <span class="green">Leadership</span></h2>
+                    <p>Meet our leaders and extension implementors. Explore how our chapter organization is structured and run.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="officers-grid">
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="rose.png" alt="Dr. Rosario L. Reserva"></div>
+                        <h4>Rosario L. Reserva, PhD</h4>
+                        <div class="position">President</div>
+                        <p class="affiliation">Director of Extension, WE CARE Office<br>Mindanao State University Iligan Institute of Technology, Iligan City</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="alave.png" alt="Sonny Lyn S. Alave, PhD"></div>
+                        <h4>Sonny Lyn S. Alave, PhD</h4>
+                        <div class="position">Vice President</div>
+                        <p class="affiliation">Director of Extension and Community Development<br>Northwestern Mindanao State College of Science and Technology, Tangub City</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="agbayani.png" alt="Juvy M. Agbayani, PhD"></div>
+                        <h4>Juvy M. Agbayani, PhD</h4>
+                        <div class="position">Secretary</div>
+                        <p class="affiliation">Professor<br>Camiguin Polytechnic State College, Camiguin Province</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="cabasis.png" alt="Korsaney Cabasis, DBA"></div>
+                        <h4>Korsiney Cabasis, DBA</h4>
+                        <div class="position">Treasurer</div>
+                        <p class="affiliation">Vice President for Administration<br>St. Michael's College, Iligan City</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="hortilano.png" alt="Maria Aurora G. Hortilano, DM"></div>
+                        <h4>Maria Aurora G. Hortilano, DM</h4>
+                        <div class="position">Auditor</div>
+                        <p class="affiliation">Instructor III, Research and Extension Coordinator<br>Bukidnon State University - Alubijid Campus, Alubijid Misamis Oriental</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="embang.png" alt="Steve Embang"></div>
+                        <h4>Steve Embang</h4>
+                        <div class="position">Public Information Officer</div>
+                        <p class="affiliation">Northwestern Mindanao State College of Science and Technology, Tangub City</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                    <div class="officer-card ex-officio reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <div class="officer-avatar"><img src="fajardo.png" alt="Maria Theresa M. Fajardo"></div>
+                        <h4>Maria Theresa M. Fajardo, PhD</h4>
+                        <div class="position">Ex-Officio Member</div>
+                        <p class="affiliation">Director of Extension and Community Relations<br>USTP, Cagayan de Oro City</p>
+                        <div class="officer-socials"><a href="#"><i class="fas fa-envelope"></i></a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div class="page-section" id="page-history">
+        <section class="section content-page" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Our Journey</div>
+                    <h2>Our <span class="green">History</span></h2>
+                    <p>Tracing the roots and milestones of PAEPI Region X.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="content-block reveal">
+                    <h3>Foundation</h3>
+                    <p><em>Thriving communities in the region</em></p>
+                    <p>The 2026 PAEPI X Regional Extension Conference and General Assembly was officially opened at the NMSCST Convention Hall, bringing together extension practitioners, researchers, institutional leaders, and partner stakeholders from across the region.</p>
+                    <p>Anchored on the theme, <em>"From Knowledge to Impact: Strengthening Regional Extension for Inclusive and Sustainable Communities,"</em> the conference highlights the vital role of extension in translating knowledge into meaningful community transformation.</p>
+                    <h3>Milestones</h3>
+                    <p>Since our founding over 10 years ago, we've been working toward our mission to advance community engagement in Region X by fostering a vibrant, inclusive, and global community dedicated to improve quality of life through community service and leadership.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ETHICS PAGE -->
+    <div class="page-section" id="page-ethics">
+        <section class="section content-page" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Our Principles</div>
+                    <h2>Our <span class="green">Ethics</span></h2>
+                    <p>The ethical standards that guide our work and define our character as an organization.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="content-block reveal">
+                    <h3>Code of Ethics</h3>
+                    <p>PAEPI is committed to the highest standards of professional ethics in all our activities.</p>
+                    <h3>Our Ethical Principles</h3>
+                    <ul>
+                        <li><i class="fas fa-shield-alt"></i> <strong>Integrity:</strong> We conduct all our activities with honesty, transparency, and ethical responsibility.</li>
+                        <li><i class="fas fa-balance-scale"></i> <strong>Accountability:</strong> We are accountable to our members, partners, and the communities we serve.</li>
+                        <li><i class="fas fa-handshake"></i> <strong>Respect:</strong> We respect the dignity, rights, and cultural diversity of all people we work with.</li>
+                        <li><i class="fas fa-users"></i> <strong>Collaboration:</strong> We believe in working together and sharing knowledge for the common good.</li>
+                        <li><i class="fas fa-lightbulb"></i> <strong>Innovation:</strong> We embrace innovative approaches that improve the effectiveness of extension services.</li>
+                        <li><i class="fas fa-leaf"></i> <strong>Sustainability:</strong> We promote practices that ensure long-term environmental and social sustainability.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ANNUAL REPORTS PAGE -->
+    <div class="page-section" id="page-reports">
+        <section class="section content-page" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Documentation</div>
+                    <h2>Annual <span class="green">Reports</span></h2>
+                    <p>Review our annual reports and accomplishments over the years.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="content-block reveal">
+                    <h3>Annual Report 2025</h3>
+                    <p>Our 2025 annual report highlights the significant achievements of PAEPI Region X, including the successful implementation of extension programs across Northern Mindanao.</p>
+                    <h3>Annual Report 2024</h3>
+                    <p>The 2024 annual report showcases our continued commitment to community development through extension programs.</p>
+                    <h3>Annual Report 2023</h3>
+                    <p>In 2023, PAEPI Region X focused on expanding our reach to underserved communities.</p>
+                    <h3>Download Reports</h3>
+                    <p>Annual reports and other organizational documents are available for download. Please contact our office for access.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MEET AND CONNECT PAGE (Overview) -->
+    <div class="page-section" id="page-meet">
+        <section class="section events-section" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Calendar</div>
+                    <h2>Meet and <span class="green">Connect</span></h2>
+                    <p>Stay updated with our latest conferences, trainings, and networking events across the Philippines.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="events-container">
+                    <div class="event-card reveal">
+                        <div class="event-card-date">June 12-13, 2026</div>
+                        <h4>Coordination Meeting of PAEPI Officers</h4>
+                        <div class="event-venue"><i class="fas fa-map-marker-alt"></i> Dahilayan, Bukidnon</div>
+                        <p>Join us for the upcoming Strategic Planning Meeting where PAEPI-Region X officers will gather to discuss strategic directions.</p>
+                    </div>
+                    <div class="past-events-header"><h3>Past Events</h3><p>Looking back at our previous gatherings and milestones</p></div>
+                    <div class="event-card reveal">
+                        <div class="event-card-date">May 29, 2026</div>
+                        <h4>Turn Over and Awarding Ceremonies 2026</h4>
+                        <p>The official turnover ceremony celebrating the new set of officers.</p>
+                        <a href="#" onclick="showPage('turnover-2026'); return false;" class="btn-primary" style="margin-top:1rem;display:inline-flex;">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PAST EVENTS PAGE -->
+    <div class="page-section" id="page-past-events">
+        <div class="page-header">
+            <div class="okir-pattern-overlay"></div>
+            <img src="okir.png" alt="" class="okir-hero-corner top-left">
+            <img src="okir.png" alt="" class="okir-hero-corner top-right">
+            <div class="page-header-container">
+                <div class="section-tag">Events Archive</div>
+                <h1>Past Events</h1>
+                <p>Relive the moments that shaped PAEPI-Region X's journey. Each event is a testament to our commitment to empowering Filipino communities through extension excellence.</p>
+            </div>
+        </div>
+
+        <section class="magazine-section">
+            <div class="magazine-container">
+                <div class="magazine-highlight reveal" id="highlight-turnover">
+                    <div class="magazine-highlight-grid">
+                        <div class="magazine-highlight-image">
+                            <img src="turnover2026/t1.jpg" alt="Turn Over and Awarding Ceremonies 2026">
+                        </div>
+                        <div class="magazine-highlight-content">
+                            <span class="tag">Featured Event</span>
+                            <h3>Turn Over and Awarding Ceremonies 2026</h3>
+                            <p>A landmark event that marked the transition of leadership and celebrated the outstanding achievements of our dedicated officers in advancing extension work across Region X.</p>
+                            <p><strong>Date:</strong> May 29, 2026<br><strong>Venue:</strong> De Luxe Hotel, Cagayan De Oro City</p>
+                            <a href="#" class="read-more" onclick="showPage('turnover-2026'); return false;">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="magazine-highlight reveal" id="highlight-regional">
+                    <div class="magazine-highlight-grid" style="direction: rtl;">
+                        <div class="magazine-highlight-image" style="direction: ltr;">
+                            <img src="reg2026-1.jpg" alt="Regional Conference 2026">
+                        </div>
+                        <div class="magazine-highlight-content" style="direction: ltr;">
+                            <span class="tag">Featured Event</span>
+                            <h3>PAEPI-X, Inc. Regional Conference 2026</h3>
+                            <p>A three-day gathering of extension professionals, academic leaders, and stakeholders under the theme "From Knowledge to Impact: Strengthening Regional Extension for Inclusive and Sustainable Communities."</p>
+                            <p><strong>Date:</strong> April 28-30, 2026<br><strong>Venue:</strong> NMSCST Convention Hall</p>
+                            <a href="#" class="read-more" onclick="showPage('regional-2026'); return false;">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-list reveal">
+                    <h3 class="news-list-header">All Past Events</h3>
+                    <a href="#" class="news-item" onclick="showPage('turnover-2026'); return false;">
+                        <div class="news-item-date">
+                            <span class="day">29</span>
+                            <span class="month">May 2026</span>
+                        </div>
+                        <div class="news-item-content">
+                            <h4>Turn Over and Awarding Ceremonies 2026</h4>
+                            <p>De Luxe Hotel, Cagayan De Oro City • Leadership transition and recognition of outstanding extension implementors</p>
+                        </div>
+                        <i class="fas fa-chevron-right news-item-arrow"></i>
+                    </a>
+                    <a href="#" class="news-item" onclick="showPage('regional-2026'); return false;">
+                        <div class="news-item-date">
+                            <span class="day">28-30</span>
+                            <span class="month">Apr 2026</span>
+                        </div>
+                        <div class="news-item-content">
+                            <h4>PAEPI-X, Inc. Regional Conference 2026</h4>
+                            <p>NMSCST Convention Hall • Three-day conference with the theme "From Knowledge to Impact"</p>
+                        </div>
+                        <i class="fas fa-chevron-right news-item-arrow"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- UPCOMING EVENTS PAGE -->
+    <div class="page-section" id="page-upcoming-events">
+        <div class="page-header">
+            <div class="okir-pattern-overlay"></div>
+            <img src="okir.png" alt="" class="okir-hero-corner top-left">
+            <img src="okir.png" alt="" class="okir-hero-corner top-right">
+            <div class="page-header-container">
+                <div class="section-tag">What's Next</div>
+                <h1>Upcoming Events</h1>
+                <p>Mark your calendars and be part of PAEPI-Region X's upcoming initiatives. Together, we continue building stronger, more resilient communities.</p>
+            </div>
+        </div>
+
+        <section class="magazine-section">
+            <div class="magazine-container">
+                <div class="magazine-highlight reveal" id="highlight-coordination">
+                    <div class="magazine-highlight-grid">
+                        <div class="magazine-highlight-image">
+                            <img src="oath.png" alt="Coordination Meeting at Dahilayan">
+                        </div>
+                        <div class="magazine-highlight-content">
+                            <span class="tag">Upcoming Event</span>
+                            <h3>Strategic Planning Meeting of PAEPI Officers</h3>
+                            <p>An essential gathering of PAEPI-Region X officers to align strategies, discuss collaborative initiatives, and chart the course for the upcoming term of extension services.</p>
+                            <p><strong>Date:</strong> June 12-13, 2026<br><strong>Venue:</strong> Dahilayan, Bukidnon</p>
+                            <a href="#" class="read-more" onclick="showPage('coordination-2026'); return false;">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="news-list reveal">
+                    <h3 class="news-list-header">Upcoming Schedule</h3>
+                    <a href="#" class="news-item" onclick="showPage('coordination-2026'); return false;">
+                        <div class="news-item-date">
+                            <span class="day">12-13</span>
+                            <span class="month">Jun 2026</span>
+                        </div>
+                        <div class="news-item-content">
+                            <h4>Strategic Planning Meeting of PAEPI Officers</h4>
+                            <p>Dahilayan, Bukidnon • Strategic planning and collaborative initiatives discussion</p>
+                        </div>
+                        <i class="fas fa-chevron-right news-item-arrow"></i>
+                    </a>
+                </div>
+
+                <div class="stay-tuned-box reveal">
+                    <i class="fas fa-bell"></i>
+                    <h3>Stay Tuned for Further Updates</h3>
+                    <p>More exciting events and activities are being planned for the upcoming months. Follow our official channels and check back regularly for announcements on conferences, trainings, and community engagements.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TURNOVER 2026 DETAIL PAGE -->
+    <div class="page-section" id="page-turnover-2026">
+        <div class="page-header">
+            <div class="okir-pattern-overlay"></div>
+            <div class="page-header-container">
+                <div class="section-tag">Past Event</div>
+                <h1>Turn Over and Awarding Ceremonies 2026</h1>
+                <div class="event-detail-header meta" style="margin-top: 1rem;">
+                    <span><i class="fas fa-calendar"></i> May 29, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> De Luxe Hotel, Cagayan De Oro City</span>
+                    <span><i class="fas fa-clock"></i> 3:00 PM</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="event-detail">
+            <a href="#" class="back-link" onclick="showPage('past-events'); return false;"><i class="fas fa-arrow-left"></i> Back to Past Events</a>
+
+            <!-- Image Slider -->
+            <div class="slider-container event-detail-slider">
+                <div class="slider-track" id="turnoverSlider">
+                    <div class="slide"><img src="turnover2026/t1.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t2.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t3.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t4.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t5.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t6.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t7.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t8.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t9.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t10.jpg" alt=""></div>
+                    <div class="slide"><img src="turnover2026/t11.jpg" alt=""></div>
+                </div>
+                <button class="slider-btn prev" onclick="slideTurnover(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next" onclick="slideTurnover(1)"><i class="fas fa-chevron-right"></i></button>
+                <div class="slider-dots" id="turnoverDots"></div>
+            </div>
+
+            <!-- Narrative -->
+            <div class="event-narrative reveal">
+                <h3>A Night of Legacy and New Beginnings</h3>
+                <p>The Turn Over and Awarding Ceremonies 2026 of PAEPI-Region X, Inc. was more than just a formal transition of leadership—it was a heartfelt celebration of dedication, excellence, and unwavering commitment to community development. Held at the prestigious De Luxe Hotel in Cagayan De Oro City on May 29, 2026, the evening brought together extension professionals, academic leaders, institutional partners, and stakeholders from across Northern Mindanao.</p>
+                <p>From the opening remarks that set the inspirational tone, to the culminating fellowship that sealed new bonds of collaboration, the program flowed with purpose, emotion, and a shared vision for a stronger, more impactful PAEPI-Region X.</p>
+            </div>
+
+            <!-- Program Flow -->
+            <div class="event-flow reveal">
+                <h3>Program Flow</h3>
+                <div class="flow-timeline">
+                    <div class="flow-item">
+                        <span class="time">3:00 - 3:05 PM</span>
+                        <h4>Preliminaries</h4>
+                        <p>Invocation and National Anthem</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:05 - 3:10 PM</span>
+                        <h4>Welcome Remarks</h4>
+                        <p>by <strong>Sonny Lyn S. Alave, PhD</strong><br>Director of Extension and Community Development, Northwestern Mindanao State College of Science and Technology</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:10 - 3:15 PM</span>
+                        <h4>Introduction of Guests, Officers & Members</h4>
+                        <p>by Secretary <strong>Juvy M. Agbayani, PhD</strong><br>Professor, Camiguin Polytechnic State College</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:15 - 3:25 PM</span>
+                        <h4>Brief Historical Background of PAEPI-10</h4>
+                        <p>by <strong>Alicia Diel, PhD</strong><br>Former PAEPI-10 President, Professor, Lourdes College, Cagayan De Oro City</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:25 - 3:30 PM</span>
+                        <h4>Message from the President of PAEPI Inc.-National</h4>
+                        <p>by Hermogenes M. Paguia, PhD<br>Represented by <strong>Engr. Elmer C. Lopez</strong><br>Official Representative, CHED Regional Director's Office</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:30 - 3:40 PM</span>
+                        <h4>Inspirational Message</h4>
+                        <p>by <strong>Arlita Amapola B. Minguez, PhD</strong><br>OIC, Director IV, Commission on Higher Education Regional Office 10, Cagayan De Oro City</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:40 - 3:50 PM</span>
+                        <h4>Turn Over of Responsibility</h4>
+                        <p>by <strong>Maria Theresa M. Fajardo, PhD</strong><br>Vice President for Mindanao, PAEPI Inc. / Director, Extension & Community Relations, USTP</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:50 - 3:55 PM</span>
+                        <h4>Message of Acceptance</h4>
+                        <p>by <strong>Rosario L. Reserva, PhD</strong><br>Director of Extension, WE CARE Office, Mindanao State University Iligan Institute of Technology<br>President of PAEPI-10 Inc.</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">3:55 - 4:10 PM</span>
+                        <h4>Awarding of Former Officers</h4>
+                        <p><strong>Maria Theresa M. Fajardo, PhD</strong> &<br><strong>Rosario L. Reserva, PhD</strong></p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">4:10 - 4:30 PM</span>
+                        <h4>Treasurer's Report</h4>
+                        <p>by <strong>Korsiney Cabasis, DBA</strong><br>Vice President for Administration, St. Michael's College</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">4:30 - 4:40 PM</span>
+                        <h4>Closing Remarks</h4>
+                        <p>by <strong>Maria Aurora G. Hortilano, PhD</strong><br>Professor, Bukidnon State University</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">4:40 PM Onwards (Part 2)</span>
+                        <h4>Presentation of Revised CBL & Plans / PAEPI-10 Website Viewing</h4>
+                        <p>By <strong>Rosario L. Reserva, PhD</strong><br>President</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Closing Narrative -->
+            <div class="event-narrative reveal">
+                <h3>Looking Forward</h3>
+                <p>As the evening drew to a close, one thing was clear: PAEPI-Region X stands stronger than ever, ready to face new challenges and embrace new opportunities. The Turn Over and Awarding Ceremonies 2026 was not just an ending—it was the beginning of a powerful new journey, fueled by the legacy of the past and the promise of the future.</p>
+                <p>To the outgoing officers, thank you for your tireless dedication. To the incoming officers, we trust in your vision and leadership. Together, we continue to empower communities and drive sustainable development across Northern Mindanao.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- REGIONAL CONFERENCE 2026 DETAIL PAGE -->
+    <div class="page-section" id="page-regional-2026">
+        <div class="page-header">
+            <div class="okir-pattern-overlay"></div>
+            <div class="page-header-container">
+                <div class="section-tag">Past Event</div>
+                <h1>PAEPI-X, Inc. Regional Conference 2026</h1>
+                <div class="event-detail-header meta" style="margin-top: 1rem;">
+                    <span><i class="fas fa-calendar"></i> April 28-30, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> NMSCST Convention Hall</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="event-detail">
+            <a href="#" class="back-link" onclick="showPage('past-events'); return false;"><i class="fas fa-arrow-left"></i> Back to Past Events</a>
+
+            <div class="slider-container event-detail-slider">
+                <div class="slider-track" id="regionalSlider">
+                    <div class="slide"><img src="reg2026-1.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-2.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-3.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-4.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-5.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-6.jpg" alt=""></div>
+                    <div class="slide"><img src="reg2026-7.jpg" alt=""></div>
+                </div>
+                <button class="slider-btn prev" onclick="slideRegional(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="slider-btn next" onclick="slideRegional(1)"><i class="fas fa-chevron-right"></i></button>
+                <div class="slider-dots" id="regionalDots"></div>
+            </div>
+
+            <div class="event-narrative reveal">
+                <h3>From Knowledge to Impact</h3>
+                <p>The 2026 PAEPI-X, Inc. Regional Conference and General Assembly was officially opened at the NMSCST Convention Hall, bringing together extension practitioners, researchers, institutional leaders, and partner stakeholders from across the region. The gathering marked a shared commitment to strengthening extension work as a collaborative, responsive, and impact-driven academic function.</p>
+                <p>Anchored on the theme, <em>"From Knowledge to Impact: Strengthening Regional Extension for Inclusive and Sustainable Communities,"</em> the conference highlighted the vital role of extension in translating knowledge into meaningful community transformation.</p>
+            </div>
+
+            <div class="event-narrative reveal">
+                <h3>Three Days of Learning, Collaboration, and Inspiration</h3>
+                <p>Over three dynamic days, participants engaged in plenary sessions, workshops, and collaborative discussions that explored innovative extension strategies, best practices, and emerging challenges in community development.</p>
+                <p>The conference served as a platform for strengthening partnerships, aligning institutional initiatives, and advancing evidence-based and development-oriented extension programs. New ideas were shared, new partnerships were forged, and a renewed commitment to serving Filipino communities was affirmed.</p>
+            </div>
+
+            <div class="stay-tuned-box reveal">
+                <i class="fas fa-trophy"></i>
+                <h3>A Milestone Event</h3>
+                <p>The 2026 Regional Conference stands as a testament to the growing strength and unity of PAEPI-Region X. Together, we move forward—stronger, more connected, and more committed than ever to our mission.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- COORDINATION MEETING 2026 DETAIL PAGE -->
+    <div class="page-section" id="page-coordination-2026">
+        <div class="page-header">
+            <div class="okir-pattern-overlay"></div>
+            <div class="page-header-container">
+                <div class="section-tag">Upcoming Event</div>
+                <h1>Strategic Planning Meeting of PAEPI Officers</h1>
+                <div class="event-detail-header meta" style="margin-top: 1rem;">
+                    <span><i class="fas fa-calendar"></i> June 12-13, 2026</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Dahilayan, Bukidnon</span>
+                </div>
+            </div>
+        </div>
+
+        <section class="event-detail">
+            <a href="#" class="back-link" onclick="showPage('upcoming-events'); return false;"><i class="fas fa-arrow-left"></i> Back to Upcoming Events</a>
+
+            <div class="event-narrative reveal">
+                <h3>Charting the Course Ahead</h3>
+                <p>The Strategic Planning Meeting of PAEPI-Region X Officers is set to bring together the newly elected leadership team for an intensive two-day strategic planning and collaborative session at the scenic Dahilayan, Bukidnon.</p>
+                <p>This vital gathering aims to align the officers on the organization's strategic directions, discuss collaborative initiatives, and develop a concrete roadmap for delivering impactful extension services across the region.</p>
+            </div>
+
+            <div class="event-flow reveal">
+                <h3>Meeting Highlights</h3>
+                <div class="flow-timeline">
+                    <div class="flow-item">
+                        <span class="time">Day 1</span>
+                        <h4>Strategic Planning and Alignment</h4>
+                        <p>Officers will review the organization's vision, set priorities for the incoming term, and identify key areas for collaboration and growth.</p>
+                    </div>
+                    <div class="flow-item">
+                        <span class="time">Day 2</span>
+                        <h4>Action Planning and Partnership Building</h4>
+                        <p>Development of concrete action plans, identification of partner institutions, and formulation of collaborative initiatives to advance extension work.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stay-tuned-box reveal">
+                <i class="fas fa-bell"></i>
+                <h3>Stay Tuned for Further Updates</h3>
+                <p>More details about the program flow, confirmed attendees, and specific activities will be announced as the event date approaches. Follow our official channels and check back regularly for the latest updates.</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- GET INVOLVED PAGE -->
+    <div class="page-section" id="page-involved">
+        <section class="section involved-section" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Get Involved</div>
+                    <h2>Join <span class="green">PAEPI</span></h2>
+                    <p>There are many ways to get involved with PAEPI Region X and make a difference in Filipino communities.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="involved-grid">
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-user-plus"></i></div><h4>Become a Member</h4><p>Join PAEPI Region X and connect with fellow extension program implementors.</p></div>
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-chalkboard-teacher"></i></div><h4>Participate in Training</h4><p>Attend capacity-building workshops designed to enhance your skills.</p></div>
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-hands-helping"></i></div><h4>Volunteer</h4><p>Contribute your time and expertise to community extension programs.</p></div>
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-handshake"></i></div><h4>Partner With Us</h4><p>Partner with PAEPI Region X to co-implement extension programs.</p></div>
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-microphone-alt"></i></div><h4>Speak at Events</h4><p>Share your expertise at our conferences and community gatherings.</p></div>
+                    <div class="involved-card reveal"><div class="involved-icon"><i class="fas fa-donate"></i></div><h4>Support Our Programs</h4><p>Support through donations and sponsorships.</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div class="page-section" id="page-contact">
+        <section class="section contact-section" style="padding-top: 130px;">
+            <div class="okir-pattern-overlay"></div>
+            <div class="section-container">
+                <div class="section-header reveal">
+                    <div class="section-tag">Get in Touch</div>
+                    <h2>Contact <span class="green">Us</span></h2>
+                    <p>Have questions or want to join PAEPI? We'd love to hear from you.</p>
+                </div>
+                <div class="okir-section-divider"><img src="okir.png" alt=""></div>
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <h3>Let's Connect</h3>
+                        <p>Whether you're an extension worker looking for professional development or an organization seeking partnership, PAEPI is here to help.</p>
+                        <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div><div class="contact-item-text"><h5>Office Address</h5><p>PAEPI National Office<br>UPLB Campus, College, Laguna 4031<br>Philippines</p></div></div>
+                        <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div><div class="contact-item-text"><h5>Phone Number</h5><p>+63 (49) 536-2437<br>+63 (49) 536-1068</p></div></div>
+                        <div class="contact-item"><div class="contact-item-icon"><i class="fas fa-envelope"></i></div><div class="contact-item-text"><h5>Email Address</h5><p>info@paepi.org.ph<br>membership@paepi.org.ph</p></div></div>
+                    </div>
+                    <div class="contact-form reveal">
+                        <div class="okir-corner-tl"><img src="okir.png" alt="" style="width:100%;"></div>
+                        <form id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group"><label>First Name</label><input type="text" placeholder="Juan" required></div>
+                                <div class="form-group"><label>Last Name</label><input type="text" placeholder="Dela Cruz" required></div>
+                            </div>
+                            <div class="form-group"><label>Email Address</label><input type="email" placeholder="juan@email.com" required></div>
+                            <div class="form-group"><label>Message</label><textarea placeholder="Tell us how we can help you..." required></textarea></div>
+                            <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="okir-pattern-overlay"></div>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>PAEPI-Region X</h3>
+                <p>Philippine Association of Extension Program Implementors Inc. Empowering Filipino communities through innovative extension programs.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('home'); return false;">Home</a></li>
+                    <li><a href="#" onclick="showPage('vgmo'); return false;">VGMO</a></li>
+                    <li><a href="#" onclick="showPage('governance'); return false;">Governance</a></li>
+                    <li><a href="#" onclick="showPage('past-events'); return false;">Past Events</a></li>
+                    <li><a href="#" onclick="showPage('upcoming-events'); return false;">Upcoming Events</a></li>
+                    <li><a href="#" onclick="showPage('contact'); return false;">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Stay Connected</h4>
+                <ul>
+                    <li><a href="#" onclick="showPage('involved'); return false;">Get Involved</a></li>
+                    <li><a href="#" onclick="showPage('reports'); return false;">Annual Reports</a></li>
+                    <li><a href="#" onclick="showPage('ethics'); return false;">Our Ethics</a></li>
+                    <li><a href="#">Member Portal</a></li>
+                    <li><a href="#">FAQs</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PAEPI. All rights reserved. Philippine Association of Extension Program Implementors Inc.</p>
+            <div class="footer-bottom-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Sitemap</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText">Message sent successfully!</span>
+    </div>
+
+    <script>
+        // Particles
+        const particlesContainer = document.getElementById('heroParticles');
+        if (particlesContainer) {
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                particle.style.width = (Math.random() * 4 + 2) + 'px';
+                particle.style.height = particle.style.width;
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Page Navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageName);
+            if (targetPage) targetPage.classList.add('active');
+
+            document.querySelectorAll('.nav-links li > a').forEach(a => a.classList.remove('active'));
+            const activeLink = document.querySelector(`.nav-links li > a[data-page="${pageName}"]`);
+            if (activeLink) activeLink.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            setTimeout(() => {
+                document.querySelectorAll('.page-section.active .reveal').forEach(el => {
+                    const elementTop = el.getBoundingClientRect().top;
+                    if (elementTop < window.innerHeight - 80) el.classList.add('active');
+                });
+            }, 100);
+
+            closeMobileMenu();
+        }
+
+        // Meet and Connect handling: dropdown on hover, scroll on click
+        function handleMeetClick(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const li = event.currentTarget.parentElement;
+            const isDropdownOpen = li.classList.contains('dropdown-open');
+            
+            document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('dropdown-open'));
+            
+            if (isDropdownOpen) {
+                showPage('home');
+                setTimeout(() => {
+                    const meetSection = document.getElementById('events');
+                    if (meetSection) {
+                        const offset = meetSection.getBoundingClientRect().top + window.pageYOffset - 75;
+                        window.scrollTo({ top: offset, behavior: 'smooth' });
+                    }
+                }, 100);
+            } else {
+                li.classList.add('dropdown-open');
+            }
+        }
+
+        function toggleDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            const li = event.currentTarget.parentElement;
+            li.classList.toggle('dropdown-open');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-links li')) {
+                document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('dropdown-open'));
+            }
+        });
+
+        // Hamburger
+        function toggleMobileMenu() {
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMobileMenu() {
+            document.getElementById('hamburger').classList.remove('active');
+            document.getElementById('navLinks').classList.remove('active');
+            document.querySelectorAll('.nav-links li').forEach(item => item.classList.remove('dropdown-open'));
+        }
+
+        // Scroll
+        const topNav = document.getElementById('topNav');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 50) topNav.classList.add('scrolled');
+            else topNav.classList.remove('scrolled');
+
+            if (scrollY > 500) backToTop.classList.add('visible');
+            else backToTop.classList.remove('visible');
+
+            document.querySelectorAll('.page-section.active .reveal').forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < window.innerHeight - 80) el.classList.add('active');
+            });
+        });
+
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Contact Form
+        const contactForm = document.getElementById('contactForm');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                notificationText.textContent = 'Message sent successfully!';
+                notification.classList.add('show');
+                contactForm.reset();
+                setTimeout(() => notification.classList.remove('show'), 4000);
+            });
+        }
+
+        // Slider functionality
+        function initSlider(trackId, dotsId, count) {
+            const track = document.getElementById(trackId);
+            const dotsContainer = document.getElementById(dotsId);
+            if (!track || !dotsContainer) return { current: 0, count, track, dotsContainer };
+            
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+                dot.onclick = () => goToSlide(trackId, dotsId, i, count);
+                dotsContainer.appendChild(dot);
+            }
+            return { current: 0, count, track, dotsContainer };
+        }
+
+        function goToSlide(trackId, dotsId, index, count) {
+            const track = document.getElementById(trackId);
+            const dotsContainer = document.getElementById(dotsId);
+            if (!track) return;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            if (dotsContainer) {
+                dotsContainer.querySelectorAll('.slider-dot').forEach((dot, i) => {
+                    dot.classList.toggle('active', i === index);
+                });
+            }
+        }
+
+        function slideTurnover(dir) {
+            const count = 11;
+            const track = document.getElementById('turnoverSlider');
+            const dotsContainer = document.getElementById('turnoverDots');
+            let current = parseInt(track.dataset.current || '0');
+            current = (current + dir + count) % count;
+            track.dataset.current = current;
+            goToSlide('turnoverSlider', 'turnoverDots', current, count);
+        }
+
+        function slideRegional(dir) {
+            const count = 7;
+            const track = document.getElementById('regionalSlider');
+            const dotsContainer = document.getElementById('regionalDots');
+            let current = parseInt(track.dataset.current || '0');
+            current = (current + dir + count) % count;
+            track.dataset.current = current;
+            goToSlide('regionalSlider', 'regionalDots', current, count);
+        }
+
+        // Initialize sliders
+        let turnoverSlider, regionalSlider;
+
+        window.addEventListener('load', () => {
+            turnoverSlider = initSlider('turnoverSlider', 'turnoverDots', 11);
+            regionalSlider = initSlider('regionalSlider', 'regionalDots', 7);
+
+            // Auto-slide turnover
+            setInterval(() => {
+                if (document.getElementById('page-turnover-2026').classList.contains('active')) {
+                    slideTurnover(1);
+                }
+            }, 5000);
+
+            // Auto-slide regional
+            setInterval(() => {
+                if (document.getElementById('page-regional-2026').classList.contains('active')) {
+                    slideRegional(1);
+                }
+            }, 5000);
+
+            // Reveal initial
+            document.querySelectorAll('.page-section.active .reveal').forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                if (elementTop < window.innerHeight - 80) el.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
+
